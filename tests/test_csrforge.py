@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -67,9 +68,13 @@ reset = 0
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "timer.toml"
             path.write_text(toml_text, encoding="utf-8")
-            spec = load_spec(path)
-        self.assertEqual(spec.module, "timer")
-        self.assertEqual(spec.registers[0].fields[0].name, "enable")
+            if sys.version_info >= (3, 11):
+                spec = load_spec(path)
+                self.assertEqual(spec.module, "timer")
+                self.assertEqual(spec.registers[0].fields[0].name, "enable")
+            else:
+                with self.assertRaisesRegex(ValidationError, "Python 3.11"):
+                    load_spec(path)
 
     def test_rejects_bit_overlap(self) -> None:
         raw = _minimal_spec(
