@@ -1,0 +1,44 @@
+{
+  "module": "uart",
+  "base_addr": "0x40000000",
+  "data_width": 32,
+  "registers": [
+    {
+      "name": "CTRL",
+      "offset": "0x00",
+      "desc": "UART control register",
+      "fields": [
+        { "name": "en", "bits": "0", "access": "RW", "reset": 0, "desc": "Enable UART" },
+        { "name": "tx_en", "bits": "1", "access": "RW", "reset": 1, "desc": "Enable transmitter" },
+        { "name": "rx_en", "bits": "2", "access": "RW", "reset": 1, "desc": "Enable receiver" },
+        { "name": "baud_div", "bits": "15:8", "access": "RW", "reset": 27, "desc": "Baud clock divider" }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": "0x04",
+      "desc": "UART live status",
+      "fields": [
+        { "name": "tx_busy", "bits": "0", "access": "RO", "reset": 0, "desc": "Transmitter busy flag" },
+        { "name": "rx_valid", "bits": "1", "access": "RO", "reset": 0, "desc": "RX FIFO non-empty" }
+      ]
+    },
+    {
+      "name": "TXDATA",
+      "offset": "0x08",
+      "desc": "Transmit data register",
+      "fields": [
+        { "name": "data", "bits": "7:0", "access": "WO", "reset": 0, "desc": "Byte to transmit" }
+      ]
+    },
+    {
+      "name": "IRQ_STAT",
+      "offset": "0x0C",
+      "desc": "Interrupt status (write 1 to clear)",
+      "fields": [
+        { "name": "tx_done", "bits": "0", "access": "W1C", "reset": 0, "desc": "TX transfer complete" },
+        { "name": "rx_ovf", "bits": "1", "access": "W1C", "reset": 0, "desc": "RX FIFO overflow" }
+      ]
+    }
+  ]
+}

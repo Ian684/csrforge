@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csrforge"
+version = "0.1.0"
+description = "Zero-dependency FPGA/SoC CSR register map validator and code generator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+csrforge = "csrforge.cli:main"
